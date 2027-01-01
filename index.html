@@ -101,7 +101,8 @@
   <script>
     // --- EDIT ONLY THIS SECTION FOR EACH NEW QUESTION ---
     const quiz = {
-      quizId: "Jan1", // Change to "Jan2", "Jan3", etc. for each new date!
+  quizId: "General quiz",
+      quizId: "Jan2", // Change to "Jan2", "Jan3", etc. for each new date!
       question: '<span style="display:block; color:#1a365d; margin-bottom:8px;">How many books are there in the Holy Bible?</span><span style="display:block; color:#b91c1c; font-size:1.15rem;">பரிசுத்த வேதாகமத்தில் எத்தனை புத்தகங்கள் உள்ளன?</span>',
       options: ["66", "39", "27", "99"],
       correctIndex: 0, // 0 = 1st option, 1 = 2nd option, 2 = 3rd, 3 = 4th
@@ -157,19 +158,19 @@
       }
     }
 
-    // ==================================
-// SHARED SERVER-SIDE VISITOR COUNTER
+// ==================================
+// SEPARATE SERVER-SIDE VISITOR COUNTER
 // ==================================
 
 async function updateVisitorCounter() {
 
-  // Your website's unique counter namespace
+  // Website namespace
   const namespace = "atomministries.github.io";
 
-  // Overall website visitor counter
-  const overallKey = "overall-visits";
+  // Unique overall counter for each quiz
+  const overallKey = quiz.quizId + "-overall-visits";
 
-  // Separate counter for each daily quiz
+  // Unique daily counter for each quiz
   const dailyKey = "quiz-visits-" + quiz.quizId;
 
   try {
@@ -191,13 +192,13 @@ async function updateVisitorCounter() {
       throw new Error("Counter service unavailable");
     }
 
-    // Read the updated counts
+    // Read updated counts
     const [overallData, dailyData] = await Promise.all([
       overallResponse.json(),
       dailyResponse.json()
     ]);
 
-    // Display the numbers
+    // Display visitor counts
     document.getElementById("totalCount").textContent =
       overallData.value.toLocaleString();
 
