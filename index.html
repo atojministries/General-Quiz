@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
  
   <!-- UPDATE THIS LINE SO WHATSAPP SHOWS YOUR QUESTION IN THE LINK PREVIEW -->
+  <meta property="og:image" content="https://github.io" />
   <meta property="og:title" content="How many books are there in the Holy Bible? பரிசுத்த வேதாகமத்தில் எத்தனை புத்தகங்கள் உள்ளன?" />
   <meta property="og:description" content="Tap to pick your answer and see the result immediately!" />
  
@@ -20,6 +21,13 @@
       background: #ffffff; width: 100%; max-width: 420px;
       padding: 24px; border-radius: 16px;
       box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+    }
+        .quiz-logo {
+      display: block;
+      max-width: 50px;   /* Adjust size as needed */
+      height: auto;
+      margin: 0 auto 12px;
+      border-radius: 0%; /* Optional: makes a square logo circular */
     }
     h1 {
       margin: 0 0 14px;
@@ -52,6 +60,7 @@
 <body>
 
   <div class="card">
+    <img src="GQ Logo.png" alt="Quiz Logo" class="quiz-logo" />
     <h1>📖 Bible Quiz</h1>
     <h2 id="q-text"></h2>
     <div id="options-box"></div>
