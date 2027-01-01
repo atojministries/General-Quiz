@@ -18,10 +18,19 @@
       background: #f0f2f5;
     }
     .card {
-      background: #ffffff; width: 100%; max-width: 420px;
-      padding: 24px; border-radius: 16px;
-      box-shadow: 0 4px 16px rgba(0,0,0,0.08);
-    }
+  background: #ffffff;
+  width: 100%;
+  max-width: 420px;
+  padding: 24px;
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+}
+@media (min-width: 1024px) {
+  .card {
+    max-width: 800px;
+    padding: 32px;
+  }
+}
         .quiz-logo {
       display: block;
       max-width: 50px;   /* Adjust size as needed */
